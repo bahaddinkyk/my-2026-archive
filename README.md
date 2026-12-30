@@ -23,8 +23,7 @@ and a display label (`label`).
 
 ## Honesty note
 
-Drafted with help from Claude (Anthropic). The facts were checked against my project folders, git logs
-and public pages. Nothing is estimated.
+The facts were checked against my project folders, git logs and public pages. Nothing is estimated.
 
 ## License
 
