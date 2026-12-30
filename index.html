@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 2026 Archive: the December build sprint</title>
+<meta name="description" content="A personal archive of what I shipped in December 2026: contest entries, a 76-video spreadsheet course, and rebuilt history videos.">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#2a2f3a;--ink:#e8eaf0;--mute:#9aa3b2;--a:#7cc4ff;--b:#ffd479;--c:#9be39b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--a)}
+header,main,footer{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding-top:56px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 12px}
+.lead{color:var(--mute);max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:28px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:30px;color:var(--b)}
+.stat span{color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 24px}
+.chip{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}
+.chip[aria-pressed=true]{background:var(--a);color:#06121f;border-color:var(--a);font-weight:600}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+ol.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.ev::before{content:"";position:absolute;left:-31px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--a);border:2px solid var(--bg)}
+.ev[data-k=video]::before{background:var(--b)}.ev[data-k=contest]::before{background:var(--c)}
+.ev time{color:var(--mute);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.ev h3{margin:2px 0 6px;font-size:19px}
+.ev p{margin:0 0 8px;color:#cfd4de}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--mute);margin-right:6px}
+h2{margin:44px 0 12px;font-size:24px}
+.lessons li{margin:0 0 10px}
+footer{padding:36px 20px 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:48px}
+@media (prefers-reduced-motion:no-preference){.ev{transition:transform .15s}.ev:hover{transform:translateX(3px)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>My 2026 Archive:<br>the December build sprint</h1>
+  <p class="lead">I wanted one honest page that shows what I actually shipped before the year closed. Every entry below comes from commit dates, file timestamps, project notes or published pages. Nothing here is estimated.</p>
+  <div class="stats" id="stats" aria-label="Year in numbers"></div>
+</header>
+<main>
+  <div class="chips" role="group" aria-label="Filter timeline">
+    <button class="chip" data-f="all" aria-pressed="true">Everything</button>
+    <button class="chip" data-f="build" aria-pressed="false">Software</button>
+    <button class="chip" data-f="video" aria-pressed="false">Video courses</button>
+    <button class="chip" data-f="contest" aria-pressed="false">Contests</button>
+  </div>
+  <ol class="tl" id="tl"></ol>
+
+  <h2>What I would carry into 2027</h2>
+  <ul class="lessons">
+    <li><b>Verify before saying "done".</b> The Sentry traces for my PR-triage agent showed a retired model, 503 responses and a 2.8 minute stall, all debuggable from the trace alone.</li>
+    <li><b>Sources first for history.</b> My history channel now has a written rulebook: primary or academic sources, a source list per episode, and nothing published before I have watched it.</li>
+    <li><b>Schedule the work, then protect the schedule.</b> The 76-video spreadsheet course is already queued from 24 March to 22 June 2027.</li>
+  </ul>
+</main>
+<footer>
+  Built with plain HTML, CSS and JavaScript (no framework, no tracker). The data lives in the <code>EVENTS</code> array in this file. Drafted with help from Claude (Anthropic); the facts were checked against my project folders and public pages.
+  Code: <a href="https://github.com/bahaddinkyk/my-2026-archive">github.com/bahaddinkyk/my-2026-archive</a>.
+</footer>
+<script>
+const EVENTS=[
+ {d:"2026-12-13",k:"contest",t:"ShipCheck for Atlassian Codegeist 2026",p:"A Forge app that answers one question for a Jira issue or a whole release: is it ready to ship? It shows a verdict with the evidence, and the same checks run in a Rovo agent. Judging was still underway when I wrote this archive."},
+ {d:"2026-12-16",k:"contest",t:"PR-queue triage agent with Sentry Agent Tracing",p:"A small tool-calling agent that answers which open pull requests need a human today. Six commits in one day, MIT licensed, with a DEV write-up of the traces it produced.",l:"https://github.com/bahaddinkyk/pr-queue-agent",lt:"Repository"},
+ {d:"2026-12-23",k:"contest",t:"Everyone Eats for the Open Agentic Web Challenge",p:"A live site plus a demo video, submitted to Devpost. The submission stays editable until 11 January 2027.",l:"https://everyone-eats-table.netlify.app/",lt:"Live site"},
+ {d:"2026-12-27",k:"video",t:"Sheet Sprint Season 2 is complete and scheduled",p:"Spreadsheets for Real Jobs: 76 videos (26 long, 50 Shorts), all uploaded and scheduled for 20:00 Istanbul time between 24 March and 22 June 2027, with 25 free .xlsx templates."},
+ {d:"2026-12-24",k:"video",label:"24 to 26 December 2026",t:"Four history videos rebuilt from scratch",p:"Everyday Past: the Viking, Strike, Victorian and Pompeii episodes were remade with original code-generated art, uploaded and scheduled. The old versions were set to private."},
+ {d:"2026-12-30",k:"video",t:"A standing rulebook for future episodes",p:"I wrote down the production rules for the history channel so the next episode follows the same bar: sources, casting, motion and a publish gate."}
+];
+const sorted=[...EVENTS].sort((a,b)=>a.d.localeCompare(b.d));
+const fmt=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const tl=document.getElementById("tl");
+function render(f){
+  tl.innerHTML="";
+  sorted.filter(e=>f==="all"||e.k===f).forEach(e=>{
+    const li=document.createElement("li");li.className="ev";li.dataset.k=e.k;
+    li.innerHTML=`<time datetime="${e.d}">${e.label||fmt(e.d)}</time><h3></h3><p></p>`;
+    li.querySelector("h3").textContent=e.t;li.querySelector("p").textContent=e.p;
+    if(e.l){const a=document.createElement("a");a.href=e.l;a.textContent=e.lt;a.rel="noopener";li.append(a)}
+    tl.append(li);
+  });
+}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render(b.dataset.f);
+}));
+const STATS=[["76","videos scheduled for 2027"],["25","free spreadsheet templates"],["3","contest entries"],["4","history videos rebuilt"]];
+document.getElementById("stats").innerHTML=STATS.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+render("all");
+</script>
+</body>
+</html>
